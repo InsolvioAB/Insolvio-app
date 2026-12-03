@@ -32,9 +32,9 @@ export default function LawViewerScreen() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { id, section } = useLocalSearchParams<{ id: string; section?: string }>();
   const router = useRouter();
-  const scrollViewRef = useRef<ScrollView>(null);
-  const sectionRefs = useRef<Record<string, View | null>>({});
-  const chapterRefs = useRef<Record<string, View | null>>({});
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const sectionRefs = useRef<Record<string, React.ComponentRef<typeof View> | null>>({});
+  const chapterRefs = useRef<Record<string, React.ComponentRef<typeof View> | null>>({});
   // Positioner för "Fortsätt där du slutade": vi sparar vilken paragraf som ligger överst när du slutat scrolla
   const chapterY = useRef<Record<string, number>>({});
   const sectionsBlockY = useRef<Record<string, number>>({});
