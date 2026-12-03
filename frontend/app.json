@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "insolvio",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "se.ejuridik.insolvio",
@@ -20,7 +19,6 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1C4839"
       },
-      "edgeToEdgeEnabled": true,
       "package": "se.ejuridik.insolvio"
     },
     "web": {

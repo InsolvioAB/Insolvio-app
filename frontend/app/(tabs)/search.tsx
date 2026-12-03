@@ -158,7 +158,7 @@ export default function SearchScreen() {
 
   // "Sök i": null = alla lagar
   const [searchFocused, setSearchFocused] = useState(false);
-  const searchInputRef = useRef<TextInput>(null);
+  const searchInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const [scopeLawId, setScopeLawId] = useState<string | null>(null);
   const [scopeModalVisible, setScopeModalVisible] = useState(false);
   const scopeLawTitle = scopeLawId

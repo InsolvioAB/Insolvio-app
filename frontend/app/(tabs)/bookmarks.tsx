@@ -14,7 +14,7 @@ import { Text } from '../../src/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import Swipeable from 'react-native-gesture-handler/Swipeable';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useBookmarks } from '../../src/contexts/BookmarksContext';
 import { useNotes } from '../../src/contexts/NotesContext';
 import { legalTexts, sectionLabel, chapterSectionLabel } from '../../src/data/legalTexts';
@@ -156,7 +156,7 @@ export default function BookmarksScreen() {
   const renderBookmark = ({ item }: { item: BookmarkItem }) => {
     const note = getNote(item.sectionId);
     return (
-      <Swipeable
+      <ReanimatedSwipeable
         renderRightActions={() => renderSwipeDelete(item)}
         overshootRight={false}
         containerStyle={styles.swipeContainer}
@@ -205,7 +205,7 @@ export default function BookmarksScreen() {
             </TouchableOpacity>
           </View>
         </View>
-      </Swipeable>
+      </ReanimatedSwipeable>
     );
   };
 
@@ -254,7 +254,7 @@ export default function BookmarksScreen() {
         stickySectionHeadersEnabled={false}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
-        ListFooterComponent={total <= HELP_BOX_MAX_BOOKMARKS ? helpBox : null}
+        ListFooterComponent={total <= HELP_BOX_MAX_BOOKMARKS ? helpBox : undefined}
       />
       )}
 
